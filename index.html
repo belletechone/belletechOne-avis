@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BelletechOne – Votre avis</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.08);
+    text-align: center;
+  }
+  .logo-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #1a73e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+  .logo-circle svg { width: 32px; height: 32px; fill: #fff; }
+  .brand { font-size: 13px; color: #888; margin-bottom: 0.25rem; letter-spacing: 0.05em; text-transform: uppercase; }
+  h1 { font-size: 22px; font-weight: 600; color: #1a1a1a; margin-bottom: 0.5rem; }
+  p { font-size: 15px; color: #666; line-height: 1.6; }
+  .stars { display: flex; gap: 10px; justify-content: center; margin: 1.75rem 0 0.5rem; }
+  .star {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 1.5px solid #e0e0e0;
+    background: #fff;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    transition: all 0.15s;
+    color: #ccc;
+  }
+  .star:hover { transform: scale(1.15); border-color: #fbbc04; color: #fbbc04; }
+  .star.lit { color: #fbbc04; border-color: #fbbc04; background: #fffbea; }
+  .hint { font-size: 13px; color: #888; min-height: 20px; margin-bottom: 1.25rem; }
+  .btn {
+    width: 100%; padding: 15px;
+    border-radius: 12px; border: none;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer; margin-top: 0.75rem;
+    transition: all 0.15s;
+  }
+  .btn-blue { background: #1a73e8; color: #fff; }
+  .btn-blue:hover { background: #1557b0; }
+  .btn-blue:disabled { background: #c5d9f8; cursor: not-allowed; }
+  .btn-outline { background: #fff; color: #555; border: 1.5px solid #e0e0e0; }
+  .btn-outline:hover { background: #f5f5f5; }
+  .google-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 15px;
+    border-radius: 12px; border: 1.5px solid #e0e0e0;
+    background: #fff; color: #1a1a1a;
+    font-size: 15px; font-weight: 600;
+    cursor: pointer; margin-top: 1rem;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .google-btn:hover { background: #f5f5f5; border-color: #bbb; }
+  textarea {
+    width: 100%;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 14px;
+    resize: vertical;
+    min-height: 130px;
+    color: #1a1a1a;
+    font-family: inherit;
+    margin-top: 1.25rem;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  textarea:focus { border-color: #1a73e8; }
+  .badge {
+    display: inline-block;
+    font-size: 12px; font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 99px;
+    margin-bottom: 1rem;
+  }
+  .badge-green { background: #e6f4ea; color: #1e7e34; }
+  .badge-red { background: #fce8e6; color: #c5221f; }
+  .icon-circle {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+  .icon-green { background: #e6f4ea; }
+  .icon-red { background: #fce8e6; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .sending { font-size: 13px; color: #888; margin-top: 0.75rem; }
+  .setup-box {
+    background: #fff8e1;
+    border: 1.5px solid #fdd835;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-top: 1.5rem;
+    text-align: left;
+    font-size: 13px;
+    color: #555;
+    line-height: 1.7;
+  }
+  .setup-box strong { color: #1a1a1a; }
+  .setup-box a { color: #1a73e8; }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- ÉCRAN 1 : ÉVALUATION -->
+  <div id="s-rating" class="screen active">
+    <div class="logo-circle">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    </div>
+    <div class="brand">BelletechOne</div>
+    <h1>Comment s'est passée votre visite ?</h1>
+    <p>Votre avis nous aide à nous améliorer.</p>
+    <div class="stars" id="stars">
+      <div class="star" data-v="1">★</div>
+      <div class="star" data-v="2">★</div>
+      <div class="star" data-v="3">★</div>
+      <div class="star" data-v="4">★</div>
+      <div class="star" data-v="5">★</div>
+    </div>
+    <div class="hint" id="hint"></div>
+    <button class="btn btn-blue" id="btn-next" disabled onclick="goNext()">Continuer</button>
+  </div>
+
+  <!-- ÉCRAN 2 : REDIRECTION GOOGLE -->
+  <div id="s-google" class="screen">
+    <div class="icon-circle icon-green">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1e7e34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <span class="badge badge-green">Merci !</span>
+    <h1>Nous sommes ravis !</h1>
+    <p>Pourriez-vous partager votre expérience sur Google ? Cela nous aide énormément.</p>
+    <a class="google-btn" href="https://g.page/r/CTO8cWl7pZm2EAE/review" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Laisser un avis sur Google
+    </a>
+    <button class="btn btn-outline" onclick="reset()" style="margin-top:0.5rem;">Passer</button>
+  </div>
+
+  <!-- ÉCRAN 3 : FORMULAIRE AVIS NÉGATIF -->
+  <div id="s-feedback" class="screen">
+    <div class="icon-circle icon-red">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#c5221f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    </div>
+    <span class="badge badge-red">Nous sommes désolés</span>
+    <h1>Que s'est-il passé ?</h1>
+    <p>Dites-nous ce qui n'a pas fonctionné. Nous allons y remédier.</p>
+    <textarea id="feedback-text" placeholder="Décrivez votre expérience..."></textarea>
+    <button class="btn btn-blue" id="btn-send" onclick="sendFeedback()">Envoyer</button>
+    <div class="sending" id="sending-msg" style="display:none;">Envoi en cours...</div>
+    <button class="btn btn-outline" onclick="reset()">Passer</button>
+  </div>
+
+  <!-- ÉCRAN 4 : MERCI -->
+  <div id="s-thanks" class="screen">
+    <div class="icon-circle icon-green">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#1e7e34" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h1>Merci pour votre retour</h1>
+    <p>Nous prenons note et ferons mieux la prochaine fois. À très bientôt !</p>
+    <button class="btn btn-blue" onclick="reset()" style="margin-top:1.5rem;">Retour à l'accueil</button>
+  </div>
+
+</div>
+
+<!-- INSTRUCTIONS EMAILJS (à supprimer après configuration) -->
+<div style="max-width:380px;margin:1.5rem auto 0;" id="setup-guide" style="display:none">
+  <div class="setup-box">
+    <strong>⚙️ Configuration EmailJS (une seule fois)</strong><br><br>
+    1. Créez un compte gratuit sur <a href="https://www.emailjs.com" target="_blank">emailjs.com</a><br>
+    2. Ajoutez un service Gmail → connectez <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a5c7c0c9c9c0d1c0c6cdcacbc0e5c2c8c4ccc98bc6cac8">[email&#160;protected]</a></strong><br>
+    3. Créez un template avec les variables : <code>{{rating}}</code>, <code>{{message}}</code>, <code>{{date}}</code><br>
+    4. Remplacez dans le code :<br>
+    &nbsp;&nbsp;• <code>Lf9ADUI8MJYqOocSB</code><br>
+    &nbsp;&nbsp;• <code>belletechone@gmail.com</code><br>
+    &nbsp;&nbsp;• <code>belletech one</code><br><br>
+    <a href="https://www.emailjs.com/docs/" target="_blank">→ Guide complet EmailJS</a>
+  </div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  emailjs.init("Lf9ADUI8MJYqOocSB");
+
+  const EMAILJS_SERVICE = "belletechone@gmail.com";
+  const EMAILJS_TEMPLATE = "belletech one";
+  const DEST_EMAIL = "belletechone@gmail.com";
+
+  const hints = ["","Nous en sommes vraiment désolés","Nous pouvons faire mieux","Merci pour votre honnêteté","Nous sommes contents !","Excellent, merci !"];
+  let rating = 0;
+
+  document.querySelectorAll('.star').forEach(s => {
+    s.addEventListener('click', () => {
+      rating = parseInt(s.dataset.v);
+      document.querySelectorAll('.star').forEach((st,i) => st.classList.toggle('lit', i < rating));
+      document.getElementById('hint').textContent = hints[rating];
+      document.getElementById('btn-next').disabled = false;
+    });
+  });
+
+  function show(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function goNext() {
+    show(rating >= 4 ? 's-google' : 's-feedback');
+  }
+
+  function sendFeedback() {
+    const msg = document.getElementById('feedback-text').value.trim();
+    if (!msg) { alert('Merci de décrire votre expérience.'); return; }
+
+    const btn = document.getElementById('btn-send');
+    const sending = document.getElementById('sending-msg');
+    btn.disabled = true;
+    sending.style.display = 'block';
+
+    const now = new Date().toLocaleString('fr-FR');
+
+    emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, {
+      to_email: DEST_EMAIL,
+      rating: rating + ' étoile(s)',
+      message: msg,
+      date: now
+    }).then(() => {
+      show('s-thanks');
+    }).catch(() => {
+      btn.disabled = false;
+      sending.style.display = 'none';
+      alert('Erreur d\'envoi. Vérifiez la configuration EmailJS.');
+    });
+  }
+
+  function reset() {
+    rating = 0;
+    document.querySelectorAll('.star').forEach(s => s.classList.remove('lit'));
+    document.getElementById('hint').textContent = '';
+    document.getElementById('btn-next').disabled = true;
+ 
